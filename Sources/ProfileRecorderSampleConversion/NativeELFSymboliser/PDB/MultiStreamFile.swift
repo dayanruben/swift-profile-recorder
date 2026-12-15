@@ -42,6 +42,8 @@ import WinSDK
 import Glibc
 #elseif canImport(Musl)
 import Musl
+#elseif canImport(Android)
+import Android
 #endif
 
 import CProfileRecorderSwiftELF
@@ -657,7 +659,7 @@ fileprivate func safe_read(
 #else
 fileprivate func safe_read(
   _ handle: MultiStreamFile.FileHandle,
-  _ offset: Int, _ buffer: UnsafeMutableRawPointer?, _ count: Int
+  _ offset: Int, _ buffer: UnsafeMutableRawPointer, _ count: Int
 ) -> Int {
   while true {
     let ret = pread(handle, buffer, count, off_t(offset))

@@ -52,6 +52,8 @@ import WinSDK
 import Glibc
 #elseif canImport(Musl)
 import Musl
+#elseif canImport(Android)
+import Android
 #endif
 import CProfileRecorderSwiftELF
 import CProfileRecorderSwiftELF
@@ -91,6 +93,12 @@ private var zstdHandle = dlopen("libzstd.dylib", RTLD_LAZY)
 private var lzmaHandle = dlopen("liblzma.so.5", RTLD_LAZY)
 private var zlibHandle = dlopen("libz.so.1", RTLD_LAZY)
 private var zstdHandle = dlopen("libzstd.so.1", RTLD_LAZY)
+#elseif os(Android)
+// Android libraries have no version in their names.  An app can open only
+// libz.so, which is part of the NDK; liblzma.so and libzstd.so may be missing.
+private var lzmaHandle = dlopen("liblzma.so", RTLD_LAZY)
+private var zlibHandle = dlopen("libz.so", RTLD_LAZY)
+private var zstdHandle = dlopen("libzstd.so", RTLD_LAZY)
 #elseif os(FreeBSD)
 // FreeBSD's base system ships libz as libz.so.6.
 private var lzmaHandle = dlopen("liblzma.so.5", RTLD_LAZY)
